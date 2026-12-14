@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;          /* 原生控件（日期选择器图标等）随模式适配 */
+    /* 新配色：参考图「奶油底 + 近黑墨色 + 高饱和彩色卡」（珊瑚红/暖黄/橙/蓝/紫/绿） */
+    --nav-active: 255 7% 11%;     /* 底部导航选中色：近黑 */
+    --bg: 43 33% 94%;             /* #F6F2E8 奶油底 */
+    --ink: 255 7% 11%;            /* #1B1A1E 近黑正文 */
+    --ink-soft: 250 5% 40%;       /* 二级标签 */
+    --ink-faint: 250 4% 56%;      /* 三级标签 */
+    --blue: 217 70% 50%;          /* 数据语义蓝 */
+    --green: 140 45% 32%;         /* 深绿（文字） */
+    --green-bright: 140 45% 45%;  /* 草绿亮版 */
+    --red: 4 80% 55%;             /* 珊瑚红（警示/删除） */
+    --orange: 22 85% 42%;         /* 深橙（浅底上的小字警告） */
+    --fill: 45 25% 89%;           /* 奶油输入槽底 */
+    --stepper: 43 22% 85%;        /* 时间胶囊：比槽底深一点 */
+    --hairline: 45 15% 82%;       /* 暖灰分隔线 */
+    --card: 0 0% 100%;            /* 纯白卡片 */
+    --seg-pill: 255 7% 11%;       /* 分段控件选中块：近黑 */
+    --seg-on-pill: 43 33% 94%;    /* 分段选中块上的奶油字 */
+    --on-blue: 0 0% 100%;         /* 主色按钮上的文字 */
+    --btn: 255 7% 11%;            /* 主按钮：近黑 */
+    --on-btn: 43 33% 94%;         /* 主按钮上的奶油字 */
+    --lime: 43 100% 65%;          /* #FFCB3E 暖黄（积分/奖励胶囊） */
+    --lime-ink: 255 7% 11%;       /* 暖黄上的近黑字 */
+    --hero: 255 7% 11%;           /* 主视觉大卡：近黑 */
+    --hero-ink: 43 33% 94%;       /* 大卡上的奶油字 */
+    --bar: 255 7% 11%;            /* 底部导航近黑胶囊条 */
+    --bar-ink: 43 33% 94%;        /* 导航条上的奶油图标 */
+    --bar-pill: 43 33% 94%;       /* 导航选中圆块：与页面背景一致的奶油色 */
+    --bar-pill-ink: 255 7% 11%;   /* 选中块上的近黑图标 */
+    /* 粉彩大卡：参考图的高饱和彩色卡，文字恒为近黑 */
+    --p-ink: 255 7% 10%;          /* 粉彩卡上的深色文字 */
+    --p-mint: 140 45% 76%;        /* 草绿 */
+    --p-peach: 6 88% 76%;         /* 珊瑚红 */
+    --p-sky: 217 75% 78%;         /* 天蓝 */
+    --p-pink: 340 75% 84%;        /* 粉 */
+    --p-lav: 265 65% 82%;         /* 薰衣草紫 */
+    --p-lemon: 43 100% 74%;       /* 暖黄 */
+
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card-foreground: var(--ink);
+    --popover: var(--card);
+    --popover-foreground: var(--ink);
+    --primary: var(--btn);
+    --primary-foreground: var(--on-btn);
+    --secondary: var(--fill);
+    --secondary-foreground: var(--ink);
+    --muted: var(--fill);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--lime);
+    --accent-foreground: var(--lime-ink);
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--hairline);
+    --input: var(--hairline);
+    --ring: var(--ink);
+    --radius: 1.5rem;
+  }
+
+  /* 粉彩大卡：保持粉彩，文字恒为深色 */
+  [data-pastel] {
+    color: hsl(var(--p-ink));
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 全局去掉浏览器默认聚焦粗框（输入框 / 按钮 / 滑杆等），应用内用自有视觉反馈 */
+  input,
+  textarea,
+  select,
+  button,
+  [role='button'] {
+    outline: none;
+  }
+
+  /* 隐藏所有滚动条（窗口与内部滚动区），保留滚动功能，贴近原生 App 观感 */
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none;     /* IE / 旧 Edge */
+  }
+  *::-webkit-scrollbar {
+    display: none;                /* Chrome / Safari */
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+      'Hiragino Sans GB', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+    background-color: hsl(var(--bg));
+    min-height: 100lvh;
+    -webkit-font-smoothing: antialiased;
+    /* 排版舒适度：微字距（不开 optimizeLegibility——它会强制全局精细化字形整形，
+       iOS 上每帧滚动都额外耗时，是文字型长列表的隐形卡顿源） */
+    letter-spacing: 0.01em;
+    /* 禁止双击缩放与双指缩放，页面尺寸固定 */
+    touch-action: manipulation;
+  }
+
+  .font-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .ease-motion {
+    transition-timing-function: cubic-bezier(0.2, 1, 0.2, 1);
+  }
+
+  /* crisp 1px hairline that works across DPIs */
+  .hairline-b {
+    background-image: linear-gradient(
+      to bottom,
+      hsl(var(--hairline)) 0%,
+      hsl(var(--hairline)) 51%,
+      transparent 51%
+    );
+    background-size: 100% 1px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* iOS 原生日期/月份控件有写死的最小内容宽度，面板较窄时会连输入框一起顶出屏幕；
+     仅在 WebKit/Safari 下去掉原生外观，使其按普通输入框遵守容器宽度，点按仍弹系统日期选择器 */
+  @supports (-webkit-touch-callout: none) {
+    input[type='date'],
+    input[type='month'] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
+
+@layer utilities {
+  /* 卡片色跟随主题：亮色纯白，暗色 #1C1C1E */
+  .bg-white {
+    background-color: hsl(var(--card));
+  }
+  .bg-white\/80 {
+    background-color: hsl(var(--card) / 0.8);
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .perspective-800 {
+    perspective: 800px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  /* 统一 iOS 按压反馈：轻缩放 + 微透明，弹性回位 */
+  .ios-press {
+    transition:
+      transform 0.22s cubic-bezier(0.2, 1, 0.2, 1),
+      opacity 0.18s ease;
+  }
+  .ios-press:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  .ios-press-sm {
+    transition:
+      transform 0.22s cubic-bezier(0.2, 1, 0.2, 1),
+      opacity 0.18s ease;
+  }
+  .ios-press-sm:active {
+    transform: scale(0.88);
+  }
+  /* iOS 导航文字按钮：只降透明度 */
+  .ios-press-text {
+    transition: opacity 0.15s ease;
+  }
+  .ios-press-text:active {
+    opacity: 0.4;
+  }
+
+  /* 财产 FAB 展开项与 +/× 旋转：纯 CSS 过渡（交给合成器），选项常驻 DOM、
+     data-open 切换显隐——不用 JS 弹簧/WAAPI，避免 iOS 上动画提交帧闪一下 */
+  .fab-pill {
+    transition:
+      transform 0.34s cubic-bezier(0.2, 1.15, 0.3, 1),
+      opacity 0.2s ease;
+  }
+  .fab-pill[data-open='false'] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.88);
+    pointer-events: none;
+  }
+  .fab-pill[data-open='true']:active {
+    transform: scale(0.9);
+    transition-duration: 0.18s;
+  }
+  .fab-icon {
+    transition: transform 0.34s cubic-bezier(0.2, 1.15, 0.3, 1);
+  }
+  .fab-icon[data-open='true'] {
+    transform: rotate(45deg);
+  }
+
+  /* iOS UISlider 风格滑杆：细轨道 + 白色圆钮带投影 */
+  .ios-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 28px;
+    background: transparent;
+    --p: 50%;
+  }
+  .ios-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      hsl(var(--btn)) 0%,
+      hsl(var(--btn)) var(--p),
+      hsl(var(--ink-faint) / 0.35) var(--p),
+      hsl(var(--ink-faint) / 0.35) 100%
+    );
+  }
+  .ios-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -10px;
+    border: none;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0.5px 2px hsl(var(--ink) / 0.2),
+      0 3px 8px hsl(var(--ink) / 0.12);
+    transition: transform 0.15s ease;
+  }
+  .ios-slider:active::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
+  .ios-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: hsl(var(--ink-faint) / 0.35);
+  }
+  .ios-slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: hsl(var(--btn));
+  }
+  .ios-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0.5px 2px hsl(var(--ink) / 0.2),
+      0 3px 8px hsl(var(--ink) / 0.12);
+  }
+}
